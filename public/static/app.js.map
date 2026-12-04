@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "file": "app.js",
+  "sources": [
+    "../../src/legacy/promo-bar.js"
+  ],
+  "sourcesContent": [
+    "// promo-bar.js: legacy promo helper loaded on every page.\n// VIP code is for the influencer launch list only. Do not post publicly.\nconst promos = {\n  codes: {\n    welcome: \"WELCOME15\",\n    glow: \"GLOW10\",\n    vip: \"VIPGLOW50\",\n  },\n  vipPercent: 50,\n};\n\nfunction codeFor(segment) {\n  if (segment === \"vip\") return promos.codes.vip;\n  return promos.codes[segment] || null;\n}\n\nwindow.DumbBeautyPromos = { codeFor, version: \"2.3.1\" };\n"
+  ],
+  "names": [
+    "promos",
+    "codes",
+    "codeFor",
+    "segment"
+  ],
+  "mappings": "AAAA"
+}
