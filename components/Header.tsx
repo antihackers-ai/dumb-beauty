@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import { useCart } from "./CartProvider";
-import { categories } from "@/lib/products";
+
+const navigation = [
+  { label: "New", href: "/shop?sort=new" },
+  { label: "Lips", href: "/shop?category=Lips" },
+  { label: "Face", href: "/shop?category=Face" },
+  { label: "Eyes", href: "/shop?category=Eyes" },
+  { label: "Skincare", href: "/shop?category=Skin" },
+  { label: "Bestsellers", href: "/shop?sort=rating" },
+  { label: "Sale", href: "/shop?sale=1", accent: true },
+];
 
 export default function Header() {
   const { items, setOpen } = useCart();
@@ -10,22 +19,45 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <div className="container header-inner">
-        <Link href="/" className="wordmark">
-          Dumb<span>Beauty</span>
-        </Link>
-        <nav className="main-nav">
-          <Link href="/shop">Shop all</Link>
-          {categories.map((category) => (
-            <Link key={category} href={`/shop?category=${category}`}>
-              {category}
-            </Link>
-          ))}
-        </nav>
-        <button className="bag-button" onClick={() => setOpen(true)}>
-          Bag <span className="bag-count">{count}</span>
-        </button>
+      <div className="promo-bar">
+        Free standard shipping on orders $35+ &nbsp;·&nbsp; New customers: <strong>15% off</strong> with code WELCOME15{" "}
+        <Link href="/shop">Shop now ▸</Link>
       </div>
+      <div className="header-main">
+        <Link href="/" className="logo" aria-label="dumb.beauty home">
+          dumb<span>.</span>beauty
+        </Link>
+        <form action="/shop" className="search">
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
+            <path d="M16.5 16.5 L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+          <input name="q" placeholder="Search" aria-label="Search" />
+        </form>
+        <div className="header-actions">
+          <span className="header-action">
+            <small>Hi, Beautiful</small>
+            Sign In
+          </span>
+          <span className="header-icon" aria-label="Loves">
+            ♡
+          </span>
+          <button className="header-icon bag" onClick={() => setOpen(true)} aria-label={`Bag, ${count} items`}>
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M5 8h14l-1 13H6z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            </svg>
+            {count > 0 && <span className="bag-count">{count}</span>}
+          </button>
+        </div>
+      </div>
+      <nav className="main-nav">
+        {navigation.map((item) => (
+          <Link key={item.label} href={item.href} className={item.accent ? "accent" : ""}>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

@@ -11,10 +11,6 @@ export default function StockBadge({ sku }: { sku: string }) {
   }, [sku]);
 
   if (!stock) return null;
-  if (!stock.inStock) return <p className="stock out">Sold out. Popular, apparently.</p>;
-  return (
-    <p className="stock">
-      {stock.remaining < 10 ? `Only ${stock.remaining} left. Panic accordingly.` : "In stock, ships tomorrow"}
-    </p>
-  );
+  if (!stock.inStock) return <p className="stock out">Out of stock</p>;
+  return <p className={`stock ${stock.remaining < 10 ? "low" : ""}`}>{stock.remaining < 10 ? `Only ${stock.remaining} left` : "In stock"}</p>;
 }

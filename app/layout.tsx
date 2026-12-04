@@ -1,41 +1,77 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Fraunces, Inter } from "next/font/google";
+import Link from "next/link";
 import CartProvider from "@/components/CartProvider";
 import Header from "@/components/Header";
 import "./globals.css";
 
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
-
 export const metadata: Metadata = {
-  title: "DumbBeauty · Look like you tried. Even if you didn't.",
+  title: "dumb.beauty | Makeup, Skincare & Beauty Products",
   description: "A sample beauty store by Antihackers, with security mistakes left in on purpose.",
   icons: { icon: "/favicon.svg" },
 };
 
+const footerColumns = [
+  { title: "About", links: ["About dumb.beauty", "Careers", "Press", "Sustainability"] },
+  { title: "Help", links: ["Order Status", "Shipping", "Returns & Exchanges", "Contact Us"] },
+  { title: "Shop", links: ["New Arrivals", "Bestsellers", "Gift Cards", "Sale"] },
+];
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en">
       <body>
         <div className="sample-banner">
-          <strong>Sample</strong> DumbBeauty isn&apos;t a real store. It&apos;s an Antihackers demo with security
-          mistakes left in on purpose. Don&apos;t enter real details.
+          <strong>SAMPLE</strong> dumb.beauty isn&apos;t a real store. It&apos;s an Antihackers demo with security mistakes
+          left in on purpose. Don&apos;t enter real details.
         </div>
         <CartProvider>
           <Header />
           <main>{children}</main>
           <footer className="site-footer">
-            <div className="container footer-inner">
+            <div className="footer-perks">
               <div>
-                <span className="wordmark">
-                  Dumb<span>Beauty</span>
-                </span>
-                <p className="muted">Look like you tried. Even if you didn&apos;t.</p>
+                <strong>Free Shipping</strong>
+                <span>On orders $35+</span>
               </div>
-              <p className="muted small">
-                A sample store by Antihackers. Every product, review and order here is made up.
-              </p>
+              <div>
+                <strong>Free Returns</strong>
+                <span>Within 60 days</span>
+              </div>
+              <div>
+                <strong>Dumb Perks</strong>
+                <span>Points on every order</span>
+              </div>
+              <div>
+                <strong>Free Samples</strong>
+                <span>Two with every order</span>
+              </div>
+            </div>
+            <div className="footer-main">
+              {footerColumns.map((column) => (
+                <div key={column.title}>
+                  <h4>{column.title}</h4>
+                  <ul>
+                    {column.links.map((link) => (
+                      <li key={link}>
+                        <Link href="/shop">{link}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <div className="footer-signup">
+                <h4>We Belong to Something Lazy</h4>
+                <p>Get offers, launches and very low-effort tips.</p>
+                <div className="signup-row">
+                  <input placeholder="Email address" aria-label="Email address" />
+                  <button className="button button-dark">Sign Up</button>
+                </div>
+              </div>
+            </div>
+            <div className="footer-legal">
+              <span>© 2026 dumb.beauty. A sample store by Antihackers.</span>
+              <span>Every product, review and order here is made up.</span>
             </div>
           </footer>
         </CartProvider>

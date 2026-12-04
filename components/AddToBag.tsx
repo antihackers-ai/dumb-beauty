@@ -2,13 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 import { useCart } from "./CartProvider";
-import { formatPrice } from "@/lib/format";
 import type { Product } from "@/lib/products";
 
-export default function AddToBag({ product }: { product: Product }) {
+type Props = { product: Product; shade: string; onShadeChange: (shade: string) => void };
+
+export default function AddToBag({ product, shade, onShadeChange }: Props) {
   const { addItem } = useCart();
-  const [shade, setShade] = useState(product.shades[0].name);
   const [quantity, setQuantity] = useState(1);
+  const [fulfillment, setFulfillment] = useState("ship");
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -29,37 +30,58 @@ export default function AddToBag({ product }: { product: Product }) {
       <input type="hidden" name="price" value={product.price} />
       <input type="hidden" name="shade" value={shade} />
 
-      <fieldset className="shade-picker">
-        <legend>
-          Shade: <strong>{shade}</strong>
-        </legend>
-        <div className="swatch-row">
-          {product.shades.map((option) => (
-            <button
-              type="button"
-              key={option.name}
-              className={`swatch ${option.name === shade ? "selected" : ""}`}
-              style={{ background: option.hex }}
-              onClick={() => setShade(option.name)}
-              aria-label={option.name}
-              aria-pressed={option.name === shade}
-            />
-          ))}
-        </div>
+      {product.shades.length > 1 && (
+        <fieldset className="shade-picker">
+          <legend>
+            Color: <strong>{shade}</strong>
+          </legend>
+          <div className="swatches">
+            {product.shades.map((option) => (
+              <button
+                type="button"
+                key={option.name}
+                className={`swatch ${option.name === shade ? "selected" : ""}`}
+                onClick={() => onShadeChange(option.name)}
+                aria-label={option.name}
+                aria-pressed={option.name === shade}
+              >
+                <span style={{ background: option.hex }} />
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      <fieldset className="fulfillment">
+        <label className={fulfillment === "ship" ? "selected" : ""}>
+          <input type="radio" name="fulfillment" value="ship" checked={fulfillment === "ship"} onChange={() => setFulfillment("ship")} />
+          <span>
+            <strong>Standard Shipping</strong>
+            <small>Free on orders $35+. Arrives in 2–4 days.</small>
+          </span>
+        </label>
+        <label className={fulfillment === "auto" ? "selected" : ""}>
+          <input type="radio" name="fulfillment" value="auto" checked={fulfillment === "auto"} onChange={() => setFulfillment("auto")} />
+          <span>
+            <strong>Auto-Replenish</strong>
+            <small>Save 5% on this item. Forget to cancel anytime.</small>
+          </span>
+        </label>
       </fieldset>
 
       <div className="add-row">
-        <div className="quantity">
-          <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Decrease">
-            −
-          </button>
-          <input name="quantity" value={quantity} readOnly aria-label="Quantity" />
-          <button type="button" onClick={() => setQuantity(quantity + 1)} aria-label="Increase">
-            +
-          </button>
-        </div>
-        <button type="submit" className="button button-primary grow">
-          Add to bag · {formatPrice(product.price * quantity)}
+        <select name="quantity" value={quantity} onChange={(event) => setQuantity(Number(event.target.value))} aria-label="Quantity">
+          {[1, 2, 3, 4, 5, 6].map((value) => (
+            <option key={value} value={value}>
+              {value}
+            </option>
+          ))}
+        </select>
+        <button type="submit" className="button button-red grow">
+          Add to Basket
+        </button>
+        <button type="button" className="love-button" aria-label="Add to Loves">
+          ♡
         </button>
       </div>
     </form>

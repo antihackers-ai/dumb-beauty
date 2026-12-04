@@ -1,65 +1,75 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import AddToBag from "@/components/AddToBag";
-import ProductArt from "@/components/ProductArt";
+import ProductBuyBox from "@/components/ProductBuyBox";
 import ProductCard from "@/components/ProductCard";
 import Reviews from "@/components/Reviews";
-import StockBadge from "@/components/StockBadge";
-import { formatPrice, stars } from "@/lib/format";
 import { findProduct, products } from "@/lib/products";
 import { listReviews } from "@/lib/reviews";
 
 export const dynamic = "force-dynamic";
 
+const howToUse: Record<string, string> = {
+  Lips: "Swipe onto bare lips or over liner. Reapply whenever you remember, which is rarely.",
+  Face: "Tap onto skin with fingertips and blend outward. A brush works too, if you own one.",
+  Eyes: "Apply from root to tip, or lid to crease. No mirror required, though it helps.",
+  Skin: "Use morning and night on clean skin. Follow with SPF during the day.",
+};
+
 export default function ProductPage({ params }: { params: { slug: string } }) {
   const product = findProduct(params.slug);
   if (!product) notFound();
 
-  const related = products.filter((item) => item.category === product.category && item.slug !== product.slug).slice(0, 3);
+  const related = products
+    .filter((item) => item.slug !== product.slug)
+    .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
+    .slice(0, 6);
+  const categoryLabel = product.category === "Skin" ? "Skincare" : product.category;
 
   return (
-    <>
-      <section className="container product-detail">
-        <div className="product-detail-art">
-          <ProductArt shape={product.shape} color={product.shades[0].hex} backdrop={product.backdrop} />
-        </div>
-        <div className="product-detail-info">
-          <Link href={`/shop?category=${product.category}`} className="eyebrow">
-            {product.category}
-          </Link>
-          <h1>{product.name}</h1>
-          <p className="lead">{product.tagline}</p>
-          <a href="#reviews" className="rating">
-            {stars(product.rating)} <span className="muted">{product.rating} · {product.reviewCount.toLocaleString()} reviews</span>
-          </a>
-          <p className="price large">{formatPrice(product.price)}</p>
-          <StockBadge sku={product.slug} />
-          <AddToBag product={product} />
-          <p className="description">{product.description}</p>
-          <ul className="perks">
-            <li>Free shipping over $35</li>
-            <li>Free returns within 60 days</li>
-            <li>Vegan and cruelty-free (in this fictional universe)</li>
-          </ul>
-        </div>
+    <div className="page">
+      <nav className="breadcrumb">
+        <Link href="/">Home</Link> / <Link href={`/shop?category=${product.category}`}>{categoryLabel}</Link> /{" "}
+        <span>{product.name}</span>
+      </nav>
+
+      <ProductBuyBox product={product} />
+
+      <section className="details">
+        <details open>
+          <summary>About the Product</summary>
+          <p>
+            <strong>{product.tagline}</strong> {product.description}
+          </p>
+        </details>
+        <details>
+          <summary>How to Use</summary>
+          <p>{howToUse[product.category]}</p>
+        </details>
+        <details>
+          <summary>Ingredients</summary>
+          <p>Water, Glycerin, Squalane, Niacinamide, Tocopherol, Fictional Extract, Optimism.</p>
+        </details>
       </section>
 
-      <div className="container">
-        <Reviews slug={product.slug} initialReviews={listReviews(product.slug)} />
-      </div>
-
       {related.length > 0 && (
-        <section className="container section">
-          <div className="section-heading">
-            <h2>Goes well with</h2>
+        <section className="row-section">
+          <div className="row-heading">
+            <h2>You May Also Like</h2>
           </div>
-          <div className="product-grid">
+          <div className="product-row">
             {related.map((item) => (
               <ProductCard key={item.slug} product={item} />
             ))}
           </div>
         </section>
       )}
-    </>
+
+      <Reviews
+        slug={product.slug}
+        rating={product.rating}
+        reviewCount={product.reviewCount}
+        initialReviews={listReviews(product.slug)}
+      />
+    </div>
   );
 }

@@ -1,92 +1,145 @@
 import Link from "next/link";
 import ProductArt from "@/components/ProductArt";
 import ProductCard from "@/components/ProductCard";
-import { categories, products } from "@/lib/products";
+import { findProduct, products, type Product } from "@/lib/products";
 
-const categoryCopy: Record<string, string> = {
-  Lips: "Glossy, tinted, low-commitment.",
-  Face: "Skin, but on a good day.",
-  Eyes: "Awake-looking, allegedly.",
-  Skin: "Fewer steps, same glow.",
-};
+const featured = (slug: string) => findProduct(slug) as Product;
+
+const categoryLinks = [
+  { label: "Lips", href: "/shop?category=Lips", product: featured("running-late-lip-oil") },
+  { label: "Face", href: "/shop?category=Face", product: featured("barely-tried-tint") },
+  { label: "Eyes", href: "/shop?category=Eyes", product: featured("low-battery-mascara") },
+  { label: "Skincare", href: "/shop?category=Skin", product: featured("ten-minute-glow-serum") },
+  { label: "Blush", href: "/products/nonchalant-blush-stick", product: featured("nonchalant-blush-stick") },
+  { label: "Sunscreen", href: "/products/weekend-face-spf", product: featured("weekend-face-spf") },
+  { label: "Sale", href: "/shop?sale=1", product: featured("snooze-button-lip-mask") },
+];
+
+const offers = [
+  { title: "15% Off Your First Order", body: "New customers only. Online only.", code: "WELCOME15" },
+  { title: "10% Off Glow Essentials", body: "Serums, tints and SPF. Exclusions apply.", code: "GLOW10" },
+  { title: "Free Mini Lip Oil", body: "With any $45 LATE AGAIN purchase.", code: "Auto-applied" },
+];
+
+function ProductRow({ title, items, href }: { title: string; items: Product[]; href: string }) {
+  return (
+    <section className="row-section">
+      <div className="row-heading">
+        <h2>{title}</h2>
+        <Link href={href}>Show more</Link>
+      </div>
+      <div className="product-row">
+        {items.map((product) => (
+          <ProductCard key={product.slug} product={product} />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default function HomePage() {
-  const bestsellers = products.filter((product) => product.badge === "Bestseller");
-  const heroProducts = [products[2], products[0], products[6]];
+  const chosen = [...products].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 6);
+  const newArrivals = products.filter((product) => product.isNew);
+  const lipOil = featured("running-late-lip-oil");
+  const serum = featured("ten-minute-glow-serum");
+  const blush = featured("nonchalant-blush-stick");
 
   return (
-    <>
-      <section className="hero">
-        <div className="container hero-inner">
-          <div className="hero-copy">
-            <p className="eyebrow">New season, same effort level</p>
-            <h1>
-              Look like you tried.
-              <br />
-              <em>Even if you didn&apos;t.</em>
-            </h1>
-            <p className="lead">
-              Makeup and skincare built for five-minute mornings. Blend with your fingers, skip the mirror, take the
-              compliments.
-            </p>
-            <div className="hero-actions">
-              <Link href="/shop" className="button button-primary">
-                Shop everything
-              </Link>
-              <Link href="/shop?category=Face" className="button button-ghost">
-                Find your tint
-              </Link>
-            </div>
+    <div className="page">
+      <section className="hero-grid">
+        <Link href="/products/running-late-lip-oil" className="campaign campaign-main">
+          <div className="campaign-copy">
+            <p className="campaign-kicker">NEW SHADE · LATE AGAIN</p>
+            <h1>Running Late Lip Oil in Cherry Late</h1>
+            <p>Glossy in the car. Nobody has to know.</p>
+            <span className="button button-light">Shop Now</span>
           </div>
-          <div className="hero-art">
-            {heroProducts.map((product, index) => (
-              <div key={product.slug} className={`hero-art-item hero-art-${index}`}>
-                <ProductArt shape={product.shape} color={product.shades[0].hex} backdrop={product.backdrop} />
-              </div>
-            ))}
+          <div className="campaign-art">
+            <ProductArt shape={lipOil.shape} color="#b3122e" brand={lipOil.brand} />
+            <ProductArt shape={lipOil.shape} color={lipOil.shades[0].hex} brand={lipOil.brand} />
           </div>
-        </div>
+        </Link>
+        <Link href="/products/ten-minute-glow-serum" className="campaign campaign-side campaign-butter">
+          <div className="campaign-copy">
+            <p className="campaign-kicker">MEH SKIN</p>
+            <h2>Glow in ten minutes, give or take</h2>
+            <span className="link-arrow">Shop Now ▸</span>
+          </div>
+          <div className="campaign-art small">
+            <ProductArt shape={serum.shape} color={serum.shades[0].hex} brand={serum.brand} />
+          </div>
+        </Link>
+        <Link href="/products/nonchalant-blush-stick" className="campaign campaign-side campaign-rose">
+          <div className="campaign-copy">
+            <p className="campaign-kicker">#1 BLUSH</p>
+            <h2>The flush of someone who just jogged</h2>
+            <span className="link-arrow">Shop Now ▸</span>
+          </div>
+          <div className="campaign-art small">
+            <ProductArt shape={blush.shape} color={blush.shades[0].hex} brand={blush.brand} />
+          </div>
+        </Link>
       </section>
 
-      <div className="promo-strip">
-        Free shipping over $35 · First order? Use <strong>WELCOME15</strong> · Returns are free, regret is optional
-      </div>
+      <ProductRow title="Chosen For You" items={chosen} href="/shop?sort=rating" />
 
-      <section className="container section">
-        <div className="section-heading">
-          <h2>Shop by mood</h2>
+      <section className="row-section">
+        <div className="row-heading">
+          <h2>Shop by Category</h2>
         </div>
-        <div className="category-grid">
-          {categories.map((category) => (
-            <Link key={category} href={`/shop?category=${category}`} className={`category-tile tile-${category.toLowerCase()}`}>
-              <h3>{category}</h3>
-              <p>{categoryCopy[category]}</p>
+        <div className="category-circles">
+          {categoryLinks.map((category) => (
+            <Link key={category.label} href={category.href} className="category-circle">
+              <span className="circle">
+                <ProductArt shape={category.product.shape} color={category.product.shades[0].hex} brand={category.product.brand} />
+              </span>
+              {category.label}
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="container section">
-        <div className="section-heading">
-          <h2>Bestsellers</h2>
-          <Link href="/shop" className="text-link">
-            See all
-          </Link>
+      <section className="row-section">
+        <div className="row-heading">
+          <h2>Beauty Offers</h2>
+          <Link href="/shop">See all</Link>
         </div>
-        <div className="product-grid">
-          {bestsellers.map((product) => (
-            <ProductCard key={product.slug} product={product} />
+        <div className="offers">
+          {offers.map((offer) => (
+            <div key={offer.title} className="offer">
+              <h3>{offer.title}</h3>
+              <p>{offer.body}</p>
+              <p className="offer-code">
+                Use code <strong>{offer.code}</strong>
+              </p>
+              <Link href="/shop" className="link-arrow">
+                Shop Now ▸
+              </Link>
+            </div>
           ))}
         </div>
       </section>
 
-      <section className="container section manifesto">
-        <h2>Five minutes, tops.</h2>
-        <p>
-          Every DumbBeauty formula is tested by people who were already late. If it needs a brush, a tutorial or a
-          ring light, we didn&apos;t make it.
-        </p>
+      <ProductRow title="New Arrivals" items={newArrivals} href="/shop?sort=new" />
+
+      <section className="perks-band">
+        <div>
+          <p className="campaign-kicker">DUMB PERKS</p>
+          <h2>Earn points on every order. Spend them on things you&apos;ll forget to use.</h2>
+        </div>
+        <div className="perks-list">
+          <span>
+            <strong>1 pt</strong> per $1
+          </span>
+          <span>
+            <strong>Free</strong> birthday gift
+          </span>
+          <span>
+            <strong>Early</strong> sale access
+          </span>
+        </div>
+        <span className="button button-light">Join Free</span>
       </section>
-    </>
+    </div>
   );
 }
