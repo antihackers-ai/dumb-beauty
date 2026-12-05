@@ -1,7 +1,5 @@
 export type Shade = { name: string; hex: string };
 
-export type Shape = "dropper" | "gloss" | "stick" | "jar" | "compact" | "mist" | "squeeze";
-
 export type Category = "Lips" | "Face" | "Eyes" | "Skin";
 
 export type Product = {
@@ -12,7 +10,6 @@ export type Product = {
   price: number;
   compareAt?: number;
   size: string;
-  shape: Shape;
   tagline: string;
   description: string;
   rating: number;
@@ -33,7 +30,6 @@ export const products: Product[] = [
     category: "Lips",
     price: 18,
     size: "0.2 oz / 6 mL",
-    shape: "gloss",
     tagline: "Glossy in the car. Nobody has to know.",
     description:
       "A cushiony lip oil with a sheer wash of color. Swipe it on at a red light and look like you planned it.",
@@ -53,7 +49,6 @@ export const products: Product[] = [
     category: "Face",
     price: 32,
     size: "1 oz / 30 mL",
-    shape: "dropper",
     tagline: "Skin, but on a good day.",
     description:
       "A weightless skin tint with a soft-focus finish. Three drops, two minutes, zero evidence of effort.",
@@ -74,7 +69,6 @@ export const products: Product[] = [
     category: "Face",
     price: 24,
     size: "0.25 oz / 7 g",
-    shape: "stick",
     tagline: "The flush of someone who just jogged. You didn't.",
     description: "A creamy blush stick that melts into skin. Tap it on with your fingers, no brush, no plan.",
     rating: 4.8,
@@ -92,7 +86,6 @@ export const products: Product[] = [
     category: "Face",
     price: 26,
     size: "0.24 oz / 7 mL",
-    shape: "gloss",
     tagline: "Eight hours, in a tube.",
     description: "A brightening concealer that hides the 2 a.m. scroll. Creases less than you do.",
     rating: 4.5,
@@ -111,7 +104,6 @@ export const products: Product[] = [
     price: 19,
     compareAt: 24,
     size: "0.13 oz / 4 mL",
-    shape: "gloss",
     tagline: "Brows that look professionally done. They weren't.",
     description: "A tinted, flexible brow gel that holds every hair where you brushed it, even the stubborn one.",
     rating: 4.4,
@@ -129,7 +121,6 @@ export const products: Product[] = [
     category: "Eyes",
     price: 22,
     size: "30 pairs",
-    shape: "jar",
     tagline: "Depuff while you pretend to be awake.",
     description:
       "Cooling hydrogel patches with caffeine and peptides. Ten minutes on your face, and nobody asks if you're tired.",
@@ -144,7 +135,6 @@ export const products: Product[] = [
     category: "Skin",
     price: 38,
     size: "1 oz / 30 mL",
-    shape: "dropper",
     tagline: "Glass skin with a short attention span.",
     description: "Vitamin C and niacinamide in a fast-absorbing serum. Glow first, read the ingredient list later.",
     rating: 4.7,
@@ -158,7 +148,6 @@ export const products: Product[] = [
     category: "Skin",
     price: 34,
     size: "1.7 oz / 50 mL",
-    shape: "jar",
     tagline: "Does three steps so you can do one.",
     description: "A rich-but-not-greasy cream with ceramides and squalane. Your seven-step routine, minus six.",
     rating: 4.6,
@@ -172,7 +161,6 @@ export const products: Product[] = [
     category: "Face",
     price: 28,
     size: "3.4 oz / 100 mL",
-    shape: "mist",
     tagline: "Locks it in. Takes the credit.",
     description: "A fine mist that keeps makeup in place for sixteen hours, or until you rub your eyes.",
     rating: 4.5,
@@ -186,7 +174,6 @@ export const products: Product[] = [
     category: "Eyes",
     price: 27,
     size: "0.1 oz / 3 g",
-    shape: "compact",
     tagline: "Two shades. Impossible to mess up.",
     description: "A cream-to-powder duo designed to be applied with one finger, in the dark, in a hurry.",
     rating: 4.4,
@@ -204,7 +191,6 @@ export const products: Product[] = [
     category: "Eyes",
     price: 24,
     size: "0.3 oz / 9 mL",
-    shape: "gloss",
     tagline: "Lashes at 100%. You at 4%.",
     description: "A lengthening, smudge-proof mascara that survives yawning, crying and one more episode.",
     rating: 4.6,
@@ -222,7 +208,6 @@ export const products: Product[] = [
     price: 20,
     compareAt: 25,
     size: "0.7 oz / 20 g",
-    shape: "jar",
     tagline: "Hit snooze. Wake up soft.",
     description: "A thick, balmy overnight mask with shea and berry extracts. Apply, sleep, ignore your alarm.",
     rating: 4.7,
@@ -236,7 +221,6 @@ export const products: Product[] = [
     category: "Face",
     price: 30,
     size: "0.31 oz / 9 g",
-    shape: "compact",
     tagline: "Vacation face, no vacation.",
     description: "A soft matte bronzer that blends itself. Sweep it where the sun would hit, if you went outside.",
     rating: 4.5,
@@ -254,7 +238,6 @@ export const products: Product[] = [
     category: "Skin",
     price: 29,
     size: "1.7 oz / 50 mL",
-    shape: "squeeze",
     tagline: "Sunscreen you'll actually remember.",
     description: "A weightless, invisible SPF 40 that doubles as a primer. No white cast, no excuses.",
     rating: 4.8,
@@ -268,7 +251,6 @@ export const products: Product[] = [
     category: "Skin",
     price: 24,
     size: "5 oz / 150 mL",
-    shape: "squeeze",
     tagline: "Washes off the day you didn't have.",
     description: "A gentle gel cleanser that removes sunscreen and makeup in one pass. Doesn't strip, doesn't judge.",
     rating: 4.6,
@@ -282,7 +264,6 @@ export const products: Product[] = [
     category: "Lips",
     price: 16,
     size: "0.04 oz / 1.2 g",
-    shape: "stick",
     tagline: "Defined lips. Undefined plans.",
     description: "A creamy, long-wear liner that doesn't drag. Overline a little, deny everything.",
     rating: 4.5,
@@ -295,6 +276,17 @@ export const products: Product[] = [
     isNew: true,
   },
 ];
+
+export const categoryPhotos: Record<Category, string> = {
+  Lips: "/images/photos/editorial-lips.jpg",
+  Face: "/images/photos/campaign-blush.jpg",
+  Eyes: "/images/photos/editorial-eyes.jpg",
+  Skin: "/images/photos/editorial-skin.jpg",
+};
+
+export function productPhoto(product: Product): string {
+  return `/images/photos/${product.slug}.jpg`;
+}
 
 export function findProduct(slug: string): Product | undefined {
   return products.find((product) => product.slug === slug);

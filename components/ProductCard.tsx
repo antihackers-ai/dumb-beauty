@@ -1,19 +1,20 @@
 import Link from "next/link";
-import ProductArt from "./ProductArt";
 import Stars from "./Stars";
 import { formatPrice } from "@/lib/format";
-import type { Product } from "@/lib/products";
+import { productPhoto, type Product } from "@/lib/products";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.slug}`} className="product-card">
       <div className="product-card-image">
-        <ProductArt shape={product.shape} color={product.shades[0].hex} brand={product.brand} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={productPhoto(product)} alt={product.name} loading="lazy" />
         <span className="heart" aria-hidden>
           ♡
         </span>
+        {product.isNew && <span className="flag">New</span>}
+        <span className="quick-look">Quick Look</span>
       </div>
-      {product.isNew && <span className="flag">NEW</span>}
       <p className="brand">{product.brand}</p>
       <p className="product-name">{product.name}</p>
       <Stars rating={product.rating} count={product.reviewCount} />
@@ -21,7 +22,13 @@ export default function ProductCard({ product }: { product: Product }) {
         {product.compareAt && <s className="was">{formatPrice(product.compareAt)}</s>}
         <span className={product.compareAt ? "sale" : ""}>{formatPrice(product.price)}</span>
       </p>
-      {product.shades.length > 1 && <p className="colors">{product.shades.length} colors</p>}
+      {product.shades.length > 1 && (
+        <div className="card-swatches" aria-label={`${product.shades.length} colors`}>
+          {product.shades.map((shade) => (
+            <span key={shade.name} style={{ background: shade.hex }} />
+          ))}
+        </div>
+      )}
     </Link>
   );
 }

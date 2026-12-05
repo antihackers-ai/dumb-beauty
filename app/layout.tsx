@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import Link from "next/link";
+import { Inter_Tight } from "next/font/google";
 import CartProvider from "@/components/CartProvider";
 import Header from "@/components/Header";
 import "./globals.css";
+
+const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "dumb.beauty | Makeup, Skincare & Beauty Products",
@@ -19,7 +22,7 @@ const footerColumns = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={interTight.variable}>
       <body>
         <div className="sample-banner">
           <strong>SAMPLE</strong> dumb.beauty isn&apos;t a real store. It&apos;s an Antihackers demo with security mistakes
