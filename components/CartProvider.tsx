@@ -100,7 +100,10 @@ export default function CartProvider({ children }: { children: ReactNode }) {
                 <span>Subtotal</span>
                 <strong>{formatPrice(subtotal)}</strong>
               </div>
-              <Link href="/checkout" className="button button-primary button-block" onClick={() => setOpen(false)}>
+              <Link href="/bag" className="button button-outline button-block" onClick={() => setOpen(false)}>
+                View basket
+              </Link>
+              <Link href="/checkout" className="button button-red button-block" onClick={() => setOpen(false)}>
                 Check out
               </Link>
             </div>

@@ -15,9 +15,18 @@ export const metadata: Metadata = {
 };
 
 const footerColumns = [
-  { title: "About", links: ["About dumb.beauty", "Careers", "Press", "Sustainability"] },
-  { title: "Help", links: ["Order Status", "Shipping", "Returns & Exchanges", "Contact Us"] },
-  { title: "Shop", links: ["New Arrivals", "Bestsellers", "Gift Cards", "Sale"] },
+  {
+    title: "About",
+    links: [["About dumb.beauty", "/about"], ["Brands", "/brands"], ["Stores", "/stores"], ["Dumb Perks", "/rewards"]],
+  },
+  {
+    title: "Help",
+    links: [["Help Center", "/help"], ["Order Status", "/account"], ["Shipping & Returns", "/help#shipping"], ["Contact Us", "/help#contact"]],
+  },
+  {
+    title: "Shop",
+    links: [["New Arrivals", "/shop?sort=new"], ["Bestsellers", "/shop?sort=rating"], ["Gift Cards", "/gift-cards"], ["Offers", "/offers"]],
+  },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -55,9 +64,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <div key={column.title}>
                   <h4>{column.title}</h4>
                   <ul>
-                    {column.links.map((link) => (
-                      <li key={link}>
-                        <Link href="/shop">{link}</Link>
+                    {column.links.map(([label, href]) => (
+                      <li key={label}>
+                        <Link href={href}>{label}</Link>
                       </li>
                     ))}
                   </ul>

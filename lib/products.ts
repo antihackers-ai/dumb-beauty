@@ -22,6 +22,26 @@ export const categories: Category[] = ["Lips", "Face", "Eyes", "Skin"];
 
 export const brands = ["DUMB COSMETICS", "LATE AGAIN", "NAP CLUB", "MEH SKIN", "SO-SO BEAUTY"];
 
+export const brandStories: Record<string, string> = {
+  "DUMB COSMETICS": "Our house line. Tints, blush and spray for people who own one brush and lost it.",
+  "LATE AGAIN": "Lip oils and liners designed to be applied at red lights. Glossy, forgiving, impossible to overdo.",
+  "NAP CLUB": "Concealer, patches and mascara for the chronically under-slept. Look rested, stay tired.",
+  "MEH SKIN": "Skincare with three steps or fewer. Serums, SPF and cleansers that work while you scroll.",
+  "SO-SO BEAUTY": "Cream shadows and bronzers you apply with one finger. Good enough is the whole point.",
+};
+
+export function brandSlug(brand: string): string {
+  return brand.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export function findBrand(slug: string): string | undefined {
+  return brands.find((brand) => brandSlug(brand) === slug);
+}
+
+export function brandPhoto(brand: string): string {
+  return `/images/photos/brand-${brandSlug(brand)}.jpg`;
+}
+
 export const products: Product[] = [
   {
     slug: "running-late-lip-oil",

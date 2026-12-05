@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LoveButton from "./LoveButton";
 import Stars from "./Stars";
 import { formatPrice } from "@/lib/format";
 import { productPhoto, type Product } from "@/lib/products";
@@ -9,9 +10,7 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className="product-card-image">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={productPhoto(product)} alt={product.name} loading="lazy" />
-        <span className="heart" aria-hidden>
-          ♡
-        </span>
+        <LoveButton slug={product.slug} />
         {product.isNew && <span className="flag">New</span>}
         <span className="quick-look">Quick Look</span>
       </div>

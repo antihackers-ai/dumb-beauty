@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useCart } from "./CartProvider";
+import LoveButton from "./LoveButton";
 import type { Product } from "@/lib/products";
 
 type Props = { product: Product; shade: string; onShadeChange: (shade: string) => void };
@@ -80,9 +81,7 @@ export default function AddToBag({ product, shade, onShadeChange }: Props) {
         <button type="submit" className="button button-red grow">
           Add to Basket
         </button>
-        <button type="button" className="love-button" aria-label="Add to Loves">
-          ♡
-        </button>
+        <LoveButton slug={product.slug} className="love-button" />
       </div>
     </form>
   );

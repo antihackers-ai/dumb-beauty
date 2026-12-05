@@ -14,7 +14,9 @@ npm run dev        # http://localhost:3000, every weakness on
 npm run build && npm start
 ```
 
-Stack: Next.js 14 (App Router), React 18, TypeScript.
+Stack: Next.js 14 (App Router), React 18, TypeScript. Photography in `public/images/photos/` was generated with Nano Banana Pro through OpenRouter; every person and product in it is fictional.
+
+Pages: home, shop with filters and search, product pages, brands and brand pages, offers, rewards, gift cards, help, about, stores, sign-in, account, Loves, basket and checkout.
 
 ## Public copy vs scanner copy
 
@@ -50,7 +52,7 @@ Price tampering and coupon stacking stay on in both copies. Checkout never charg
 | Secret in a public env var | `NEXT_PUBLIC_INVENTORY_API_KEY` in the committed `.env` ships to the browser via `lib/inventory.ts`. | Code Audit, Secrets |
 | Coupon checks in the client | `lib/coupons.ts` is the only place codes are validated. | Code Audit |
 
-Also present but not on the list: no `Content-Security-Policy`, `Strict-Transport-Security` or `X-Frame-Options`, and `X-Powered-By: Next.js`.
+Also present but not on the list: the gift card amount is a hidden field too (`components/GiftCardForm.tsx`), no `Content-Security-Policy`, `Strict-Transport-Security` or `X-Frame-Options`, and `X-Powered-By: Next.js`.
 
 ## Try it
 
