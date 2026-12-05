@@ -22,6 +22,7 @@ export default function Header() {
   const { items, setOpen } = useCart();
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
   const [lovesCount, setLovesCount] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const update = () => setLovesCount(readLoves().length);
@@ -37,6 +38,11 @@ export default function Header() {
         <Link href="/offers">See offers ▸</Link>
       </div>
       <div className="header-main">
+        <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu">
+          <span />
+          <span />
+          <span />
+        </button>
         <Link href="/" className="logo" aria-label="dumb.beauty home">
           dumb<span>.</span>beauty
         </Link>
@@ -79,6 +85,30 @@ export default function Header() {
           </Link>
         ))}
       </nav>
+      <div className={`drawer-backdrop ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(false)} />
+      <aside className={`menu-drawer ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
+        <div className="drawer-header">
+          <span className="logo">
+            dumb<span>.</span>beauty
+          </span>
+          <button className="icon-button" onClick={() => setMenuOpen(false)} aria-label="Close menu">
+            ×
+          </button>
+        </div>
+        <nav className="menu-drawer-links" onClick={() => setMenuOpen(false)}>
+          {navigation.map((item) => (
+            <Link key={item.label} href={item.href} className={item.accent ? "accent" : ""}>
+              {item.label}
+            </Link>
+          ))}
+          <hr />
+          <Link href="/sign-in">Sign in</Link>
+          <Link href="/account">My account</Link>
+          <Link href="/rewards">Dumb Perks</Link>
+          <Link href="/stores">Find a store</Link>
+          <Link href="/help">Help</Link>
+        </nav>
+      </aside>
     </header>
   );
 }
