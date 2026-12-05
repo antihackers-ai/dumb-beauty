@@ -1,65 +1,90 @@
-# DumbBeauty
+# 💄 DumbBeauty
 
-> Look like you tried. Even if you didn't.
+**A makeup and skincare store that is insecure on purpose.**
 
-DumbBeauty is a **sample** makeup and skincare store built by Antihackers. It isn't a real business. Its security mistakes are there **on purpose** so the Antihackers scanners have something real to find in demos and new accounts.
+DumbBeauty looks like a polished, modern beauty retailer: five brands, a shop with filters, product pages with shades and reviews, rewards, gift cards, a basket and checkout. Underneath, it makes the mistakes real online stores make every day. It trusts prices from the page, checks discount codes only in the browser, ships its source and keys to every visitor and renders reviews as raw HTML.
 
-Every product, review, order, key and secret in this repo is fake. None of them works anywhere.
+It is built by [Antihackers](https://antihackers.ai) as a safe target for security scanners, demos and learning.
 
-## Run it
+> DumbBeauty is not a real store. There are no real orders, payments or products. Every customer, review, key and password in this repo is made up, none of the keys works anywhere, and every person and product in the photos was generated.
 
-```bash
+## What it looks like
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshot-home.jpg" alt="The DumbBeauty homepage with a campaign photo"><br><b>Homepage.</b> Campaign shots, bestsellers and five brands nobody has heard of.</td>
+    <td width="50%"><img src="docs/screenshot-shop.jpg" alt="The shop page with filters and a product grid"><br><b>Shop.</b> Filters, sorting and search, like any big beauty retailer.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshot-product.jpg" alt="A product page for a lip oil"><br><b>Product page.</b> The price sits in a hidden form field, and the basket believes whatever it says.</td>
+    <td width="50%"><img src="docs/screenshot-checkout.jpg" alt="Checkout with a total of three cents"><br><b>Checkout.</b> A $38 serum and two lip oils for three cents.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshot-brand.jpg" alt="The LATE AGAIN brand page"><br><b>Brand pages.</b> Every brand gets a campaign and a shelf.</td>
+    <td width="50%"><img src="docs/screenshot-rewards.jpg" alt="The Dumb Perks rewards page"><br><b>Dumb Perks.</b> Rewards for doing the bare minimum.</td>
+  </tr>
+</table>
+
+## Why it exists
+
+Security tools are easy to judge when you know what they should find. DumbBeauty gives you that: a realistic store with a published list of every planted problem.
+
+- **If you run an online store:** this is what "we got hacked" usually looks like. Not a movie scene, just a price the browser was trusted to send, or a VIP code sitting in a script. See what a scan of DumbBeauty reports, then scan your own store.
+- **If you build websites:** every issue here is a pattern worth recognizing in your own code. Each one is small and easy to read.
+- **If you work in security:** use it as a known-answer target to test a scanner, a workflow or a new hire. [PLANTED.md](PLANTED.md) is the answer key.
+
+The name is a nod to Nathan Fielder's Dumb Starbucks: put "Dumb" in front, and nobody mistakes it for the real thing.
+
+## What's wrong with it
+
+18 planted issues, all listed in [PLANTED.md](PLANTED.md). A few favorites:
+
+| Try this | What happens |
+|---|---|
+| On a product page, change the hidden `price` field to `0.01`, then check out | The order goes through for a cent |
+| Open `/static/app.js.map` | The original promo script, with the VIP-only code `VIPGLOW50` and a note not to share it |
+| Enter `VIPGLOW50` at checkout | The page says it's for VIP members only, but `/api/checkout` accepts it from anyone |
+| Send `/api/checkout` two coupon codes | Both apply, though the page allows only one per order |
+| Search the JavaScript bundle for `inv_live_` | The inventory service key, shipped to every visitor |
+| Post a review containing `<img src=x onerror=alert(1)>` | It runs for everyone who opens the product (scanner copy only) |
+| Look at the `db_session` cookie | No `HttpOnly`, `Secure` or `SameSite` |
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 18 or newer.
+
+```
 npm install
-npm run dev        # http://localhost:3000, every weakness on
-npm run build && npm start
+npm run dev
 ```
 
-Stack: Next.js 14 (App Router), React 18, TypeScript. Photography in `public/images/photos/` was generated with Nano Banana Pro through OpenRouter; every person and product in it is fictional.
+Then open http://localhost:3000. For a production build, run `npm run build && npm start`.
 
-Pages: home, shop with filters and search, product pages, brands and brand pages, offers, rewards, gift cards, help, about, stores, sign-in, account, Loves, basket and checkout.
+**Public and scanner copies.** Posting new reviews, which is the stored script injection, only works when the environment variable `LIVE_FLAWS=true` is set or in development. A production build without it keeps reviews read-only, so the public copy shows only passive weaknesses. The scanner copy sets `LIVE_FLAWS=true` and should be reachable only from scanner addresses. Price tampering and coupon stacking stay on in both, since checkout never charges anything.
 
-## Public copy vs scanner copy
+## How it's built
 
-Following the Dumb Demos ground rules, posting new reviews (the stored XSS) is turned off in production unless `LIVE_FLAWS=true` is set. Deploy:
+| Path | What's there |
+|---|---|
+| `app/` | The pages (Next.js 14 App Router) and the API routes in `app/api/` for checkout, reviews and stock |
+| `components/` | The header, basket, product buy box, reviews, gift card form and other pieces |
+| `lib/` | Products and brands, reviews, coupon rules, the fake payments client and the inventory client |
+| `middleware.ts` | Sets the session cookie |
+| `public/static/` | A legacy promo script and its source map |
+| `public/images/photos/` | Product, campaign and editorial photos, all generated |
+| `docs/` | The screenshots used in this README |
+| `PLANTED.md` | Every planted issue and how to see it |
 
-- **Public copy:** no `LIVE_FLAWS`. It shows only the static weaknesses (headers, cookie, source maps, scripts, markup). Reviews are read-only.
-- **Scanner copy:** `LIVE_FLAWS=true`, reachable only from Antihackers scanner addresses.
+The basket, Loves and "account" live in your browser's storage. Nothing you type is sent anywhere real, and checkout never charges a card.
 
-Price tampering and coupon stacking stay on in both copies. Checkout never charges anything.
+## Ground rules
 
-## Planted weaknesses (answer key)
+- **Scan it, break it, learn from it.** That's what it's for. The live demo site is fair game for scanners and manual testing.
+- **Don't reuse the weaknesses.** Nothing here is a pattern to copy into a real site.
+- **Found a real problem?** If you find something that affects real people or systems, and not just the planted issues, tell us at [antihackers.ai](https://antihackers.ai).
 
-### Website
+## About Antihackers
 
-| Weakness | Where | Found by |
-| --- | --- | --- |
-| Price in a hidden field | `components/AddToBag.tsx` puts the price in `<input type="hidden" name="price">`. The bag and `/api/checkout` trust it. | Full scan |
-| Public source map | `/static/app.js.map` holds the original promo source. Next.js maps are also public (`productionBrowserSourceMaps`). | Site Crawl |
-| Hard-coded discount code | `VIPGLOW50` is in `/static/app.js` and in the checkout bundle. | Site Crawl |
-| Mixed content | The checkout "Secure checkout" badge loads over `http://`. | Quick check, Site Crawl |
-| Weak session cookie | `db_session` is set with no `Secure`, `HttpOnly` or `SameSite` (`middleware.ts`). | Quick check |
-| Review XSS | Reviews render with `dangerouslySetInnerHTML`. Needs `LIVE_FLAWS=true` to post new ones. | Full scan |
-| Coupon stacking | The one-code-per-order and VIP-only rules live only in the browser. `/api/checkout` applies whatever `coupons` it is sent. | Full scan |
+[Antihackers](https://antihackers.ai) puts AI hackers to work on your side. They attack your websites, apps, APIs and code the way a real hacker would, find the weak spots first, and explain each one in plain words with how to fix it. DumbBeauty is one of a family of "Dumb" sample businesses we built to show what they find.
 
-### Code
-
-| Weakness | Where | Found by |
-| --- | --- | --- |
-| Checkout trusts the browser price | `app/api/checkout/route.ts` charges `item.price` as sent. | Code Audit |
-| `dangerouslySetInnerHTML` | `components/Reviews.tsx` | Code Scan |
-| Fake payment secret key | `DUMBPAYMENTS_SECRET_KEY` in `lib/payments.ts` | Secrets |
-| Old `next` and `axios` | `next@14.2.3`, `axios@0.21.1` in `package.json` | Dependencies, Exploit Tags |
-| Secret in a public env var | `NEXT_PUBLIC_INVENTORY_API_KEY` in the committed `.env` ships to the browser via `lib/inventory.ts`. | Code Audit, Secrets |
-| Coupon checks in the client | `lib/coupons.ts` is the only place codes are validated. | Code Audit |
-
-Also present but not on the list: the gift card amount is a hidden field too (`components/GiftCardForm.tsx`), no `Content-Security-Policy`, `Strict-Transport-Security` or `X-Frame-Options`, and `X-Powered-By: Next.js`.
-
-## Try it
-
-Price tampering and stacking:
-
-```bash
-curl -X POST http://localhost:3000/api/checkout \
-  -H 'content-type: application/json' \
-  -d '{"email":"a@example.com","name":"A","address":"B","items":[{"slug":"ten-minute-glow-serum","name":"Serum","shade":"Citrus Glow","price":0.01,"quantity":1}],"coupons":[{"code":"VIPGLOW50","percent":50},{"code":"GLOW10","percent":10}]}'
-```
+**Want to know what they would find on yours? [Point our AI hackers at your own site](https://antihackers.ai) before someone else does.**
